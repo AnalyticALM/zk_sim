@@ -85,7 +85,7 @@
         <header class="mb-8 text-center md:text-left flex flex-col">
             <!-- Logo Bloğu (Mavi Çerçevenin Dışında ve Sola Yaslı) -->
             <div class="mb-4 flex items-center justify-center md:justify-start">
-                <img src="logo.png" alt="ALM Sims Logo" class="w-auto h-12" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzFFNDBBRiI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01ek0yIDE3bDEwIDUgMTAtNXYtNWwtMTAgNS0xMC01djV6Ii8+PC9zdmc+'">
+                <img src="logo.png" alt="ALM Sims Logo" class="w-auto h-12 object-contain" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzFFNDBBRiI+PHBhdGggZD0iTTEyIDJMMiA3bDEwIDUgMTAtNS0xMC01ek0yIDE3bDEwIDUgMTAtNXYtNWwtMTAgNS0xMC01djV6Ii8+PC9zdmc+'">
             </div>
             
             <!-- Başlık Kutusu (Mavi Çerçeve) -->
@@ -94,7 +94,7 @@
                     Zorunlu Karşılık Simülatörü
                 </h1>
                 <p class="text-blue-200 font-medium">Yükümlülük türüne göre maliyetleri analiz edin.</p>
-                <p class="text-blue-100 font-medium text-gray-400">Beta Sürümü (v2_110926)</p>
+                <p class="text-blue-100 font-medium text-gray-400">Beta Sürümü (v3_291226)</p>
 
             </div>
         </header>
@@ -163,7 +163,8 @@
                             <div>
                                 <label for="depDays" class="block text-sm font-medium text-gray-700 mb-1">Vade (Gün)</label>
                                 <div class="relative rounded-md shadow-sm">
-                                    <input type="number" id="depDays" value="32" min="1" max="365" required
+                                    <!-- 1 yıldan uzun vadeli yükümlülük girişi için üst sınır 9999 yapıldı -->
+                                    <input type="number" id="depDays" value="32" min="1" max="9999" required
                                         class="input-transition block w-full pr-10 sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white">
                                     <div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
                                         <span class="text-gray-500 text-xs">Gün</span>
@@ -204,13 +205,40 @@
                                     <i class="fa-solid fa-percent mr-1"></i> TCMB AOFM (%)
                                 </label>
                                 <div class="relative rounded-md shadow-sm">
-                                    <input type="number" id="depAofm" value="36" min="0" max="100" step="0.5" required
+                                    <input type="number" id="depAofm" value="39" min="0" max="100" step="0.5" required
                                         class="input-transition block w-full pr-8 sm:text-sm border-orange-300 rounded-md py-2 px-3 border focus:ring-orange-500 focus:border-orange-500 outline-none bg-white">
                                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                                         <span class="text-gray-500 sm:text-sm">%</span>
                                     </div>
                                 </div>
-                                <p class="text-[10px] text-gray-500 mt-1">TL ZK'ya AOFM'nin %86'sı oranında nema ödenir.</p>
+                            </div>
+
+                            <!-- TL Nema Katsayı Parametreleri (Standart ve >365g Mevduat Dışı) -->
+                            <div>
+                                <span class="block text-xs font-semibold text-orange-700 mb-1.5">TL Nema Katsayıları (AOFM ×)</span>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="depTlNemaCoeffStd" class="block text-[11px] font-medium text-gray-600 mb-1">Mevduat / ≤365g</label>
+                                        <div class="relative rounded-md shadow-sm">
+                                            <input type="number" id="depTlNemaCoeffStd" value="90" min="0" max="200" step="0.5" required
+                                                class="input-transition block w-full pr-7 sm:text-sm border-orange-400 rounded-md py-2 px-3 border focus:ring-orange-500 focus:border-orange-500 outline-none bg-orange-50/40">
+                                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+                                                <span class="text-gray-500 text-xs">%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="depTlNemaCoeffLong" class="block text-[11px] font-medium text-gray-600 mb-1">&gt;365g Mevduat Dışı</label>
+                                        <div class="relative rounded-md shadow-sm">
+                                            <input type="number" id="depTlNemaCoeffLong" value="50" min="0" max="200" step="0.5" required
+                                                class="input-transition block w-full pr-7 sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-amber-500 focus:border-amber-500 outline-none bg-white">
+                                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+                                                <span class="text-gray-500 text-xs">%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p id="tl-nema-info" class="text-[10px] text-gray-500 mt-1.5">TL ZK'ya AOFM × %90 oranında nema ödenir (1 yıldan uzun vadeli mevduat dışı yükümlülüklerde %50).</p>
                             </div>
                         </div>
                     </div>
@@ -230,19 +258,35 @@
                                     </div>
                                 </div>
                             </div>
-                            
+                            <!-- YP 1 yıldan uzun vadeli mevduat dışı yükümlülükler için SOFR ve Spread girdileri -->
                             <div>
-                                <label for="depYpCommision" class="block text-sm font-medium text-red-600 mb-1">
-                                    <i class="fa-solid fa-hand-holding-dollar mr-1"></i> TCMB YP ZK Komisyonu (%)
-                                </label>
-                                <div class="relative rounded-md shadow-sm">
-                                    <input type="number" id="depYpCommision" value="0.0" min="0" max="10" step="0.1" required
-                                        class="input-transition block w-full pr-8 sm:text-sm border-red-300 rounded-md py-2 px-3 border focus:ring-red-500 focus:border-red-500 outline-none bg-white">
-                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                        <span class="text-gray-500 sm:text-sm">%</span>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-semibold text-emerald-700"><i class="fa-solid fa-globe mr-1"></i> YP Nema Parametreleri</span>
+                                    <span id="yp-nema-status" class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-gray-200 text-gray-600">&gt;365g Mevduat Dışı</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="depSofr" class="block text-[11px] font-medium text-gray-600 mb-1">SOFR Oranı (%)</label>
+                                        <div class="relative rounded-md shadow-sm">
+                                            <input type="number" id="depSofr" value="4.20" min="0" max="30" step="0.05" required
+                                                class="input-transition block w-full pr-7 sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white">
+                                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+                                                <span class="text-gray-500 text-xs">%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="depSofrSpread" class="block text-[11px] font-medium text-gray-600 mb-1">Spread (− bps)</label>
+                                        <div class="relative rounded-md shadow-sm">
+                                            <input type="number" id="depSofrSpread" value="100" min="-1000" max="2000" step="1" required
+                                                class="input-transition block w-full pr-10 sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white">
+                                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+                                                <span class="text-gray-500 text-xs">bps</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                                <p class="text-[10px] text-gray-500 mt-1">Merkez Bankası'nın YP blokaj üzerinden bankadan kestiği ek komisyon/maliyet (Varsa).</p>
+                                <p id="yp-nema-info" class="text-[10px] text-gray-500 mt-1.5">1 yıldan uzun vadeli (&gt;365 gün) mevduat dışı YP yükümlülüklerde SOFR - 100 bps (min. %0) nema uygulanır.</p>
                             </div>
                         </div>
                     </div>
@@ -377,7 +421,7 @@
                 <!-- Reserve Requirement Cost Section -->
                 <div class="bg-red-50 rounded-lg border border-red-200 p-5 shadow-sm mt-2">
                     <h4 class="text-sm font-semibold text-red-800 border-b border-red-200 pb-2 mb-4 flex items-center justify-between">
-                        <span><i class="fa-solid fa-scale-unbalanced text-red-600 mr-2"></i> Zorunlu Karşılık Etkisi<span>
+                        <span><i class="fa-solid fa-scale-unbalanced text-red-600 mr-2"></i> Zorunlu Karşılık Etkisi</span>
                         <span id="zk-info-badge" class="text-xs font-normal bg-orange-100 text-orange-800 px-2 py-1 rounded border border-orange-200">
                             Nema Oranı: <strong id="resNemaRate">%0.00</strong>
                         </span>
@@ -438,8 +482,31 @@
     </div>
 
     <script>
-        // Global state
-        let currentDepositType = 'tl'; // 'tl' or 'yp'
+        // Aktif mevduat/yükümlülük sekmesi ('tl' veya 'yp')
+        let currentDepositType = 'tl';
+
+        // 1 yıldan uzun vadede özel nema/telafi kuralına tabi mevduat dışı yükümlülük türleri
+        const nonDepositLiabilityTypes = ['yurtici_repo', 'yurtdisi_banka_mevduati', 'yurtdisi_repo_kredi', 'diger'];
+        const isLongTermNonDepositLiability = (days, liabilityType) => {
+            return days > 365 && nonDepositLiabilityTypes.includes(liabilityType);
+        };
+
+        // Spread metnini işaret duyarlı olarak formatlar (ör: 100 -> "SOFR - 100 bps", -50 -> "SOFR + 50 bps")
+        const formatSpreadFormula = (bps) => {
+            const sign = bps >= 0 ? '-' : '+';
+            return `SOFR ${sign} ${Math.abs(bps)} bps`;
+        };
+
+        // Excel rapor çıktısında kullanılmak üzere son hesaplanan nema bilgileri
+        let lastNemaContext = {
+            isLongTermNonDeposit: false,
+            nemaRuleLabel: 'AOFM × %90',
+            appliedNemaRate: 0,
+            sofrRate: 0,
+            sofrSpreadBps: 100,
+            tlNemaCoeffStd: 90,
+            tlNemaCoeffLong: 50
+        };
 
         const formatCurrency = (value, currency = null) => {
             let cur = currency;
@@ -461,9 +528,9 @@
                 { value: 'standart_mevduat', text: 'Standart Mevduat (Gerçek / Tüzel)' },
                 { value: 'yurtici_bankalar', text: 'Yurt İçi Bankalar' },
                 { value: 'kamu_haznedarligi', text: 'Resmi ve Kamu Haznedarlığı' },
-                { value: 'yurtici_repo', text: 'Yurt İçi Repo' },
-                { value: 'yurtdisi_banka_mevduati', text: 'Yurt Dışı Banka Mevduatı' },
-                { value: 'yurtdisi_repo_kredi', text: 'Yurt Dışı Repo / Kredi' },
+                { value: 'yurtici_repo', text: 'Yurtiçi Repo' },
+                { value: 'yurtdisi_banka_mevduati', text: 'Yurtdışı Banka Mevduatı' },
+                { value: 'yurtdisi_repo_kredi', text: 'Yurtdışı Repo / Kredi' },
                 { value: 'diger', text: 'Diğer Yükümlülükler' }
             ],
             'yp': [
@@ -471,9 +538,9 @@
                 { value: 'kiymetli_maden', text: 'Kıymetli Maden Depo Hesapları' },
                 { value: 'yurtici_bankalar', text: 'Yurt İçi Bankalar' },
                 { value: 'kamu_haznedarligi', text: 'Resmi ve Kamu Haznedarlığı' },
-                { value: 'yurtici_repo', text: 'Yurt İçi Repo' },
-                { value: 'yurtdisi_banka_mevduati', text: 'Yurt Dışı Banka Mevduatı' },
-                { value: 'yurtdisi_repo_kredi', text: 'Yurt Dışı Repo / Kredi' },
+                { value: 'yurtici_repo', text: 'Yurtiçi Repo' },
+                { value: 'yurtdisi_banka_mevduati', text: 'Yurtdışı Banka Mevduatı' },
+                { value: 'yurtdisi_repo_kredi', text: 'Yurtdışı Repo / Kredi' },
                 { value: 'diger', text: 'Diğer Yükümlülükler' }
             ]
         };
@@ -605,7 +672,7 @@
                         { vade: 'Tüm Vadeler', tl: 0, yp: 0 }
                     ];
                 } else if (type === 'yurtici_repo') {
-                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurt İçi Repo ZK Oranları';
+                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurtiçi Repo ZK Oranları';
                     tableData = [
                         { vade: '0 - 364 Gün', tl: 8, yp: 25 },
                         { vade: '365 - 730 Gün', tl: 5.5, yp: 10 },
@@ -614,7 +681,7 @@
                         { vade: '1826 Gün ve Üzeri', tl: 3, yp: 0 }
                     ];
                 } else if (type === 'yurtdisi_banka_mevduati') {
-                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurt Dışı Banka Mevduatı ZK Oranları';
+                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurtdışı Banka Mevduatı ZK Oranları';
                     tableData = [
                         { vade: '0 - 364 Gün', tl: 14, yp: 21 },
                         { vade: '365 - 730 Gün', tl: 5.5, yp: 10 },
@@ -623,7 +690,7 @@
                         { vade: '1826 Gün ve Üzeri', tl: 3, yp: 0 }
                     ];
                 } else if (type === 'yurtdisi_repo_kredi') {
-                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurt Dışı Repo/Kredi ZK Oranları';
+                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurtdışı Repo/Kredi ZK Oranları';
                     tableData = [
                         { vade: '0 - 31 Gün', tl: 20, yp: 21 },
                         { vade: '32 - 91 Gün', tl: 16, yp: 21 },
@@ -722,6 +789,7 @@
             updateZkRate(); 
             updateTaxRate(); 
             calculateEAR();
+            renderZkTable();
         };
 
         const calculateEAR = () => {
@@ -730,20 +798,72 @@
             const days = parseInt(document.getElementById('depDays').value);
             const taxRate = parseFloat(document.getElementById('depTax').value) / 100;
             const liabilityType = document.getElementById('liabilityType').value;
-            
-            let reserveRatio = 0;
-            let aofmRate = 0;
-            let ypCommision = 0;
 
-            if (currentDepositType === 'tl') {
-                reserveRatio = parseFloat(document.getElementById('depReserveRatioTL').value) / 100;
-                aofmRate = parseFloat(document.getElementById('depAofm').value) / 100;
-            } else {
-                reserveRatio = parseFloat(document.getElementById('depReserveRatioYP').value) / 100;
-                ypCommision = parseFloat(document.getElementById('depYpCommision').value) / 100;
-            }
+            const reserveRatio = currentDepositType === 'tl'
+                ? parseFloat(document.getElementById('depReserveRatioTL').value) / 100
+                : parseFloat(document.getElementById('depReserveRatioYP').value) / 100;
+
+            const aofmRaw = parseFloat(document.getElementById('depAofm')?.value);
+            const stdCoeffRaw = parseFloat(document.getElementById('depTlNemaCoeffStd')?.value);
+            const longCoeffRaw = parseFloat(document.getElementById('depTlNemaCoeffLong')?.value);
+            const commRaw = parseFloat(document.getElementById('depYpCommision')?.value);
+            const sofrRaw = parseFloat(document.getElementById('depSofr')?.value);
+            const spreadRaw = parseFloat(document.getElementById('depSofrSpread')?.value);
+
+            const aofmRate = isNaN(aofmRaw) ? 0 : aofmRaw / 100;
+            const tlNemaCoeffStd = isNaN(stdCoeffRaw) ? 90 : Math.max(0, stdCoeffRaw);
+            const tlNemaCoeffLong = isNaN(longCoeffRaw) ? 50 : Math.max(0, longCoeffRaw);
+            const ypCommision = isNaN(commRaw) ? 0 : commRaw / 100;
+            const sofrRate = isNaN(sofrRaw) ? 0 : sofrRaw / 100;
+            const sofrSpreadBps = isNaN(spreadRaw) ? 100 : spreadRaw;
 
             if (isNaN(depositAmount) || isNaN(nominalRate) || isNaN(days) || isNaN(taxRate) || isNaN(reserveRatio) || days <= 0) return;
+
+            const isLongTermNonDeposit = isLongTermNonDepositLiability(days, liabilityType);
+            const spreadLabel = formatSpreadFormula(sofrSpreadBps);
+            const spreadLabelCompact = `${sofrSpreadBps >= 0 ? 'SOFR-' : 'SOFR+'}${Math.abs(sofrSpreadBps)}bp`;
+            const calculatedYpNema = Math.max(0, sofrRate - (sofrSpreadBps / 10000));
+
+            // Sol panel dinamik nema bilgi metinleri ve aktif parametre vurguları
+            const tlNemaInfo = document.getElementById('tl-nema-info');
+            const tlCoeffStdEl = document.getElementById('depTlNemaCoeffStd');
+            const tlCoeffLongEl = document.getElementById('depTlNemaCoeffLong');
+            const ypNemaInfo = document.getElementById('yp-nema-info');
+            const ypNemaStatus = document.getElementById('yp-nema-status');
+            const depSofrEl = document.getElementById('depSofr');
+            const depSofrSpreadEl = document.getElementById('depSofrSpread');
+
+            if (tlNemaInfo && tlCoeffStdEl && tlCoeffLongEl) {
+                if (isLongTermNonDeposit) {
+                    tlCoeffStdEl.className = "input-transition block w-full pr-7 sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-orange-500 focus:border-orange-500 outline-none bg-white";
+                    tlCoeffLongEl.className = "input-transition block w-full pr-7 sm:text-sm border-amber-400 rounded-md py-2 px-3 border focus:ring-amber-500 focus:border-amber-500 outline-none bg-amber-50/50";
+                    tlNemaInfo.textContent = `Aktif kural: >365g mevduat dışı TL yükümlülük için AOFM × %${tlNemaCoeffLong} (Nema: %${(aofmRate * tlNemaCoeffLong).toFixed(2)}) uygulanıyor.`;
+                    tlNemaInfo.className = "text-[10px] text-amber-700 font-medium mt-1.5";
+                } else {
+                    tlCoeffStdEl.className = "input-transition block w-full pr-7 sm:text-sm border-orange-400 rounded-md py-2 px-3 border focus:ring-orange-500 focus:border-orange-500 outline-none bg-orange-50/40";
+                    tlCoeffLongEl.className = "input-transition block w-full pr-7 sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-amber-500 focus:border-amber-500 outline-none bg-white";
+                    tlNemaInfo.textContent = `Aktif kural: TL ZK'ya AOFM × %${tlNemaCoeffStd} (Nema: %${(aofmRate * tlNemaCoeffStd).toFixed(2)}) ödenir (>365g mevduat dışında %${tlNemaCoeffLong}).`;
+                    tlNemaInfo.className = "text-[10px] text-gray-500 mt-1.5";
+                }
+            }
+
+            if (ypNemaStatus && ypNemaInfo && depSofrEl && depSofrSpreadEl) {
+                if (isLongTermNonDeposit) {
+                    ypNemaStatus.textContent = "Aktif";
+                    ypNemaStatus.className = "text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700";
+                    ypNemaInfo.textContent = `Aktif kural: ${spreadLabel} = %${(calculatedYpNema * 100).toFixed(2)} nema/telafi uygulanıyor (SOFR: %${(sofrRate * 100).toFixed(2)}).`;
+                    ypNemaInfo.className = "text-[10px] text-emerald-700 font-medium mt-1.5";
+                    depSofrEl.className = "input-transition block w-full pr-7 sm:text-sm border-emerald-400 rounded-md py-2 px-3 border focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-emerald-50/40";
+                    depSofrSpreadEl.className = "input-transition block w-full pr-10 sm:text-sm border-emerald-400 rounded-md py-2 px-3 border focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-emerald-50/40";
+                } else {
+                    ypNemaStatus.textContent = ">365g Mevduat Dışı";
+                    ypNemaStatus.className = "text-[10px] font-medium px-1.5 py-0.5 rounded bg-gray-200 text-gray-600";
+                    ypNemaInfo.textContent = `1 yıldan uzun vadeli (>365 gün) mevduat dışı YP yükümlülüklerde ${spreadLabel} (min. %0) nema uygulanır.`;
+                    ypNemaInfo.className = "text-[10px] text-gray-500 mt-1.5";
+                    depSofrEl.className = "input-transition block w-full pr-7 sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white";
+                    depSofrSpreadEl.className = "input-transition block w-full pr-10 sm:text-sm border-gray-300 rounded-md py-2 px-3 border focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white";
+                }
+            }
 
             const grossPeriodRate = nominalRate * (days / 365);
             const netPeriodRate = grossPeriodRate * (1 - taxRate);
@@ -756,6 +876,8 @@
             let zkCostPercentBrut = 0;
             let netZkCostPercent = 0;
             let netZkYukuBilesik = 0;
+            let appliedNemaRate = 0;
+            let nemaRuleLabel = 'Muaf / Yok';
             
             const infoBadge = document.getElementById('zk-info-badge');
             const nemaCommBoxTitle = document.getElementById('nema-commission-title');
@@ -767,45 +889,106 @@
                  let zkCostPercentBrutBilesik = (grossEar / (1 - reserveRatio)) - grossEar;
                  
                  if (currentDepositType === 'tl') {
-                     // Bankalararası istisnası örnek amaçlı - Kendi tebliğinize göre 0 veya nemasız olabilir
-                     const nemaRate = aofmRate * 0.86;
-                     const zkNemaEffect = (reserveRatio * nemaRate) / (1 - reserveRatio);
-                     const zkNemaEffectBilesik = (Math.pow(1 + (nemaRate * (days/365)), periodsPerYear) -1) * reserveRatio / (1-reserveRatio);
+                     // Girilen parametrelere göre 1 yıldan uzun mevduat dışı vs standart TL nema katsayısı
+                     const activeCoeff = isLongTermNonDeposit ? tlNemaCoeffLong : tlNemaCoeffStd;
+                     const nemaMultiplier = activeCoeff / 100;
+                     appliedNemaRate = aofmRate * nemaMultiplier;
+                     nemaRuleLabel = isLongTermNonDeposit
+                         ? `AOFM × %${activeCoeff} (>365g Mevduat Dışı)`
+                         : `AOFM × %${activeCoeff}`;
+
+                     const zkNemaEffect = (reserveRatio * appliedNemaRate) / (1 - reserveRatio);
+                     const zkNemaEffectBilesik = (Math.pow(1 + (appliedNemaRate * (days / 365)), periodsPerYear) - 1) * reserveRatio / (1 - reserveRatio);
                      
                      netZkCostPercent = zkCostPercentBrut - zkNemaEffect;
                      netZkYukuBilesik = zkCostPercentBrutBilesik - zkNemaEffectBilesik;
                      
-                     infoBadge.innerHTML = `Nema Oranı: <strong>%${(nemaRate * 100).toFixed(2)}</strong>`;
-                     infoBadge.className = "text-xs font-normal bg-orange-100 text-orange-800 px-2 py-1 rounded border border-orange-200";
+                     infoBadge.innerHTML = `Nema (AOFM×%${activeCoeff}): <strong>%${(appliedNemaRate * 100).toFixed(2)}</strong>`;
+                     infoBadge.className = isLongTermNonDeposit
+                         ? "text-xs font-normal bg-amber-100 text-amber-800 px-2 py-1 rounded border border-amber-200"
+                         : "text-xs font-normal bg-orange-100 text-orange-800 px-2 py-1 rounded border border-orange-200";
                      
                      nemaCommBoxTitle.textContent = "Nema Getirisi Etkisi";
                      nemaCommValue.textContent = '%-' + (zkNemaEffect * 100).toFixed(2);
                      nemaCommValue.className = "text-xl font-bold text-emerald-500";
                      
-                     explanationText.innerHTML = `<strong>Net ZK Yükü:</strong> Bankanın brüt fonlama maliyetine ZK nedeniyle eklenen oransal yüktür. TL ZK'ya ödenen nema, kullanılamayan tutarın yarattığı maliyeti kısmen telafi eder. <br><span class="inline-block mt-1 bg-white px-2 py-1 rounded border border-gray-100">Formül: <code>(Faiz Oranı - (ZK Oranı * Nema Oranı)) / (1 - ZK Oranı) - Faiz Oranı</code></span>`;
+                     explanationText.innerHTML = isLongTermNonDeposit
+                         ? `<strong>Net ZK Yükü (TL, &gt;1 Yıl Mevduat Dışı):</strong> 1 yıldan uzun vadeli mevduat dışı TL yükümlülükler (Yurtiçi Repo, Yurtdışı Banka Mevduatı, Yurtdışı Repo/Kredi, Diğer) için tesis edilen ZK'ya TCMB AOFM × <strong>%${activeCoeff}</strong> (${nemaMultiplier.toFixed(2)} katı) oranında nema ödenir. <br><span class="inline-block mt-1 bg-white px-2 py-1 rounded border border-gray-100">Formül: <code>(Faiz Oranı - (ZK Oranı * (AOFM * ${nemaMultiplier.toFixed(2)}))) / (1 - ZK Oranı) - Faiz Oranı</code></span>`
+                         : `<strong>Net ZK Yükü:</strong> Bankanın brüt fonlama maliyetine ZK nedeniyle eklenen oransal yüktür. TL ZK'ya ödenen nema (AOFM × <strong>%${activeCoeff}</strong>), kullanılamayan tutarın yarattığı maliyeti kısmen telafi eder. 1 yıldan uzun vadeli mevduat dışı TL yükümlülüklerde oran AOFM × %${tlNemaCoeffLong} olarak uygulanır. <br><span class="inline-block mt-1 bg-white px-2 py-1 rounded border border-gray-100">Formül: <code>(Faiz Oranı - (ZK Oranı * Nema Oranı)) / (1 - ZK Oranı) - Faiz Oranı</code></span>`;
 
                  } else {
                      const zkCommisionEffect = (reserveRatio * ypCommision) / (1 - reserveRatio);
-                     const zkCommisionEffectBilesik = (Math.pow(1 + (ypCommision * (days/365)), periodsPerYear) -1) * reserveRatio / (1-reserveRatio);
-                     
-                     netZkCostPercent = zkCostPercentBrut + zkCommisionEffect; 
-                     netZkYukuBilesik = zkCostPercentBrutBilesik + zkCommisionEffectBilesik;
-                     
-                     infoBadge.innerHTML = `Komisyon Gideri: <strong>%${(ypCommision * 100).toFixed(2)}</strong>`;
-                     infoBadge.className = "text-xs font-normal bg-red-100 text-red-800 px-2 py-1 rounded border border-red-200";
-                     
-                     nemaCommBoxTitle.textContent = "Komisyon Etkisi";
-                     nemaCommValue.textContent = '%+' + (zkCommisionEffect * 100).toFixed(2);
-                     nemaCommValue.className = "text-xl font-bold text-red-500";
-                     
-                     explanationText.innerHTML = `<strong>Net ZK Yükü:</strong> Bankanın YP fonlama maliyetine ZK nedeniyle eklenen oransal yüktür. YP blokesinden gelir elde edilmediği gibi, varsa TCMB komisyonu maliyeti daha da artırır. <br><span class="inline-block mt-1 bg-white px-2 py-1 rounded border border-gray-100">Formül: <code>(Faiz Oranı + (ZK Oranı * Komisyon Oranı)) / (1 - ZK Oranı) - Faiz Oranı</code></span>`;
+                     const zkCommisionEffectBilesik = (Math.pow(1 + (ypCommision * (days / 365)), periodsPerYear) - 1) * reserveRatio / (1 - reserveRatio);
+
+                     if (isLongTermNonDeposit) {
+                         // Girilen SOFR ve spread (bps) değerlerine göre YP nema (taban %0)
+                         appliedNemaRate = calculatedYpNema;
+                         nemaRuleLabel = `${spreadLabel} (>365g Mevduat Dışı)`;
+
+                         const ypNemaEffect = (reserveRatio * appliedNemaRate) / (1 - reserveRatio);
+                         const ypNemaEffectBilesik = (Math.pow(1 + (appliedNemaRate * (days / 365)), periodsPerYear) - 1) * reserveRatio / (1 - reserveRatio);
+
+                         netZkCostPercent = zkCostPercentBrut + zkCommisionEffect - ypNemaEffect;
+                         netZkYukuBilesik = zkCostPercentBrutBilesik + zkCommisionEffectBilesik - ypNemaEffectBilesik;
+
+                         infoBadge.innerHTML = ypCommision > 0
+                             ? `Nema (${spreadLabelCompact}): <strong>%${(appliedNemaRate * 100).toFixed(2)}</strong> | Kom.: <strong>%${(ypCommision * 100).toFixed(2)}</strong>`
+                             : `Nema (${spreadLabelCompact}): <strong>%${(appliedNemaRate * 100).toFixed(2)}</strong>`;
+                         infoBadge.className = "text-xs font-normal bg-emerald-100 text-emerald-800 px-2 py-1 rounded border border-emerald-200";
+
+                         const netYpAdjust = zkCommisionEffect - ypNemaEffect;
+                         if (ypCommision > 0) {
+                             nemaCommBoxTitle.textContent = "Net Nema / Komisyon";
+                             if (netYpAdjust <= 0) {
+                                 nemaCommValue.textContent = '%-' + (Math.abs(netYpAdjust) * 100).toFixed(2);
+                                 nemaCommValue.className = "text-xl font-bold text-emerald-500";
+                             } else {
+                                 nemaCommValue.textContent = '%+' + (netYpAdjust * 100).toFixed(2);
+                                 nemaCommValue.className = "text-xl font-bold text-red-500";
+                             }
+                         } else {
+                             nemaCommBoxTitle.textContent = "Nema Getirisi Etkisi";
+                             nemaCommValue.textContent = '%-' + (ypNemaEffect * 100).toFixed(2);
+                             nemaCommValue.className = "text-xl font-bold text-emerald-500";
+                         }
+
+                         explanationText.innerHTML = `<strong>Net ZK Yükü (YP, &gt;1 Yıl Mevduat Dışı):</strong> 1 yıldan uzun vadeli mevduat dışı YP yükümlülükler (Yurtiçi Repo, Yurtdışı Banka Mevduatı, Yurtdışı Repo/Kredi, Diğer) için tesis edilen ZK'ya <strong>${spreadLabel}</strong> (SOFR: %${(sofrRate * 100).toFixed(2)} → Nema: %${(appliedNemaRate * 100).toFixed(2)}) oranında nema/telafi ödenir; varsa TCMB komisyonu maliyete eklenir. <br><span class="inline-block mt-1 bg-white px-2 py-1 rounded border border-gray-100">Formül: <code>(Faiz Oranı + (ZK * Komisyon) - (ZK * Nema)) / (1 - ZK Oranı) - Faiz Oranı</code></span>`;
+                     } else {
+                         appliedNemaRate = 0;
+                         nemaRuleLabel = 'Yok';
+
+                         netZkCostPercent = zkCostPercentBrut + zkCommisionEffect;
+                         netZkYukuBilesik = zkCostPercentBrutBilesik + zkCommisionEffectBilesik;
+                         
+                         infoBadge.innerHTML = `Komisyon Gideri: <strong>%${(ypCommision * 100).toFixed(2)}</strong>`;
+                         infoBadge.className = "text-xs font-normal bg-red-100 text-red-800 px-2 py-1 rounded border border-red-200";
+                         
+                         nemaCommBoxTitle.textContent = "Komisyon Etkisi";
+                         nemaCommValue.textContent = '%+' + (zkCommisionEffect * 100).toFixed(2);
+                         nemaCommValue.className = "text-xl font-bold text-red-500";
+                         
+                         explanationText.innerHTML = `<strong>Net ZK Yükü:</strong> Bankanın YP fonlama maliyetine ZK nedeniyle eklenen oransal yüktür. 1 yıldan uzun vadeli mevduat dışı YP yükümlülüklerde <strong>${spreadLabel}</strong> nema/telafi uygulanır; diğer YP kalemlerde blokeden nema geliri elde edilmez ve varsa TCMB komisyonu maliyeti artırır. <br><span class="inline-block mt-1 bg-white px-2 py-1 rounded border border-gray-100">Formül: <code>(Faiz Oranı + (ZK Oranı * Komisyon Oranı)) / (1 - ZK Oranı) - Faiz Oranı</code></span>`;
+                     }
                  }
             } else {
                 infoBadge.innerHTML = `Nema/Komisyon: <strong>Muaf / Yok</strong>`;
                 infoBadge.className = "text-xs font-normal bg-gray-100 text-gray-800 px-2 py-1 rounded border border-gray-200";
+                nemaCommBoxTitle.textContent = "Nema / Komisyon Etkisi";
                 nemaCommValue.textContent = '%0.00';
                 nemaCommValue.className = "text-xl font-bold text-gray-400";
+                explanationText.innerHTML = `<strong>ZK Muafiyeti:</strong> Seçili yükümlülük ve vade için zorunlu karşılık oranı %0 olduğundan ek ZK maliyeti veya nema/telafi etkisi oluşmamaktadır.`;
             }
+
+            // Excel raporu için aktif nema bağlamını sakla
+            lastNemaContext = {
+                isLongTermNonDeposit,
+                nemaRuleLabel,
+                appliedNemaRate,
+                sofrRate,
+                sofrSpreadBps,
+                tlNemaCoeffStd,
+                tlNemaCoeffLong
+            };
 
             document.getElementById('resGrossPeriodRate').textContent = '%' + (grossPeriodRate * 100).toFixed(2);
             document.getElementById('resNetPeriodRate').textContent = '%' + (netPeriodRate * 100).toFixed(2);
@@ -833,7 +1016,7 @@
             document.getElementById('resTotalEarCost').innerText = "%" + toplamBilesikMaliyet.toFixed(2);
         };
 
-        const depositInputs = ['depAmount', 'depInterest', 'depTax', 'depReserveRatioTL', 'depAofm', 'depReserveRatioYP', 'depYpCommision'];
+        const depositInputs = ['depAmount', 'depInterest', 'depTax', 'depReserveRatioTL', 'depAofm', 'depTlNemaCoeffStd', 'depTlNemaCoeffLong', 'depReserveRatioYP', 'depYpCommision', 'depSofr', 'depSofrSpread'];
         depositInputs.forEach(id => {
             const el = document.getElementById(id);
             if(el) el.addEventListener('input', calculateEAR);
@@ -864,8 +1047,9 @@
             const isTL = currentDepositType === 'tl';
             const currencyLabel = isTL ? 'TL' : 'YP';
             const reserveRatio = isTL ? document.getElementById('depReserveRatioTL').value : document.getElementById('depReserveRatioYP').value;
-            const extraCostRate = isTL ? document.getElementById('depAofm').value : document.getElementById('depYpCommision').value;
+            const extraCostRate = isTL ? document.getElementById('depAofm').value : (document.getElementById('depYpCommision')?.value ?? 0);
             const extraCostLabel = isTL ? 'AOFM (%)' : 'YP ZK Komisyonu (%)';
+            const nemaEffectLabel = document.getElementById('nema-commission-title').innerText;
 
             const grossPeriod = document.getElementById('resGrossPeriodRate').innerText;
             const netPeriod = document.getElementById('resNetPeriodRate').innerText;
@@ -889,6 +1073,15 @@
                 { "Parametre": "Stopaj (%)", "Değer": Number(depTax) },
                 { "Parametre": "ZK Oranı (%)", "Değer": Number(reserveRatio) },
                 { "Parametre": extraCostLabel, "Değer": Number(extraCostRate) },
+                ...(isTL ? [
+                    { "Parametre": "Standart Nema Katsayısı (%)", "Değer": Number(lastNemaContext.tlNemaCoeffStd) },
+                    { "Parametre": ">365g Mevduat Dışı Katsayı (%)", "Değer": Number(lastNemaContext.tlNemaCoeffLong) }
+                ] : [
+                    { "Parametre": "SOFR (%)", "Değer": Number(document.getElementById('depSofr').value) },
+                    { "Parametre": "SOFR Spread (bps)", "Değer": Number(lastNemaContext.sofrSpreadBps) }
+                ]),
+                { "Parametre": "Nema Kuralı", "Değer": lastNemaContext.nemaRuleLabel },
+                { "Parametre": "Uygulanan Nema Oranı (%)", "Değer": Number((lastNemaContext.appliedNemaRate * 100).toFixed(2)) },
                 { "Parametre": "", "Değer": "" }, 
                 { "Parametre": "SONUÇLAR", "Değer": "" },
                 { "Parametre": "Dönemlik Brüt Getiri", "Değer": grossPeriod },
@@ -899,7 +1092,7 @@
                 { "Parametre": "", "Değer": "" }, 
                 { "Parametre": "ZK ETKİSİ", "Değer": "" },
                 { "Parametre": "Brüt ZK Yükü", "Değer": zkBrut },
-                { "Parametre": isTL ? "Nema Getirisi Etkisi" : "Komisyon Etkisi", "Değer": zkEffect },
+                { "Parametre": nemaEffectLabel, "Değer": zkEffect },
                 { "Parametre": "Net ZK Yükü", "Değer": zkNet },
                 { "Parametre": "", "Değer": "" },
                 { "Parametre": "NİHAİ MALİYET (HAZİNE)", "Değer": "" },
