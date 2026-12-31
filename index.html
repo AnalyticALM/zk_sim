@@ -94,7 +94,7 @@
                     Zorunlu Karşılık Simülatörü
                 </h1>
                 <p class="text-blue-200 font-medium">Yükümlülük türüne göre maliyetleri analiz edin.</p>
-                <p class="text-blue-100 font-medium text-gray-400">Beta Sürümü (v3_291226)</p>
+                <p class="text-blue-100 font-medium text-gray-400">Beta Sürümü (v2_110926)</p>
 
             </div>
         </header>
@@ -402,19 +402,28 @@
                         <div class="absolute -left-4 -bottom-4 opacity-10">
                             <i class="fa-solid fa-chart-pie text-8xl text-blue-500"></i>
                         </div>
-                        <p class="text-sm font-medium text-blue-800 mb-2 relative z-10">Efektif Yıllık Brüt Oran</p>
+                        <p class="text-sm font-medium text-blue-800 mb-2 relative z-10">Yıllık Brüt Oran</p>
                         <p class="text-3xl font-extrabold text-blue-600 relative z-10" id="resGrossEarRate">%0.00</p>
                         <p class="text-xs text-blue-700 mt-2 relative z-10">Vergi Öncesi Yıllık Bileşik Oran</p>
                     </div>
 
-                    <!-- Net EAR -->
-                    <div class="text-center p-5 bg-emerald-50 rounded-lg border border-emerald-200 shadow-sm relative overflow-hidden">
+                    <!-- Net Rates (Simple & Compound EAR) -->
+                    <div class="text-center p-5 bg-emerald-50 rounded-lg border border-emerald-200 shadow-sm relative overflow-hidden flex flex-col justify-center">
                         <div class="absolute -right-4 -top-4 opacity-10">
                             <i class="fa-solid fa-chart-line text-8xl text-emerald-500"></i>
                         </div>
-                        <p class="text-sm font-medium text-emerald-800 mb-2 relative z-10">Efektif Yıllık Net Oran</p>
-                        <p class="text-4xl font-extrabold text-emerald-600 relative z-10" id="resNetEarRate">%0.00</p>
-                        <p class="text-xs text-emerald-700 mt-2 relative z-10">Vergi Sonrası Net Yıllık Bileşik Oran</p>
+                        <p class="text-sm font-medium text-emerald-800 mb-3 relative z-10">Yıllık Net Oran</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-emerald-200 relative z-10">
+                            <div class="pb-2 sm:pb-0 sm:pr-3 flex flex-col justify-center">
+                                <p class="text-[11px] font-semibold text-emerald-700 mb-1 uppercase tracking-wider">Basit Net</p>
+                                <p class="text-2xl font-extrabold text-emerald-600" id="resNetSimpleRate">%0.00</p>
+                            </div>
+                            <div class="pt-2 sm:pt-0 sm:pl-3 flex flex-col justify-center">
+                                <p class="text-[11px] font-semibold text-emerald-700 mb-1 uppercase tracking-wider">Bileşik Net</p>
+                                <p class="text-2xl font-extrabold text-emerald-700" id="resNetEarRate">%0.00</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-emerald-700 mt-3 relative z-10">Vergi Sonrası Yıllık Basit ve Bileşik Oranlar</p>
                     </div>
                 </div>
 
@@ -868,6 +877,8 @@
             const grossPeriodRate = nominalRate * (days / 365);
             const netPeriodRate = grossPeriodRate * (1 - taxRate);
             const periodsPerYear = 365 / days;
+            // Vergi sonrası yıllık basit net oran: Nominal Faiz * (1 - Stopaj)
+            const netSimpleRate = nominalRate * (1 - taxRate);
             const grossEar = Math.pow(1 + grossPeriodRate, periodsPerYear) - 1;
             const netEar = Math.pow(1 + netPeriodRate, periodsPerYear) - 1;
             
@@ -995,6 +1006,7 @@
             document.getElementById('resPeriodTextDays').textContent = days;
             document.getElementById('resNetInterestAmount').textContent = formatCurrency(netInterestAmount);
             document.getElementById('resGrossEarRate').textContent = '%' + (grossEar * 100).toFixed(2);
+            document.getElementById('resNetSimpleRate').textContent = '%' + (netSimpleRate * 100).toFixed(2);
             document.getElementById('resNetEarRate').textContent = '%' + (netEar * 100).toFixed(2);
 
             document.getElementById('resZkMaliyetBrut').textContent = '%+' + (zkCostPercentBrut * 100).toFixed(2);
@@ -1055,6 +1067,7 @@
             const netPeriod = document.getElementById('resNetPeriodRate').innerText;
             const netInterestAmount = document.getElementById('resNetInterestAmount').innerText;
             const grossEar = document.getElementById('resGrossEarRate').innerText;
+            const netSimple = document.getElementById('resNetSimpleRate').innerText;
             const netEar = document.getElementById('resNetEarRate').innerText;
             
             const zkBrut = document.getElementById('resZkMaliyetBrut').innerText;
@@ -1088,7 +1101,8 @@
                 { "Parametre": "Dönemlik Net Getiri", "Değer": netPeriod },
                 { "Parametre": "Dönemlik Net Getiri Tutarı", "Değer": netInterestAmount },
                 { "Parametre": "Efektif Yıllık Brüt Getiri", "Değer": grossEar },
-                { "Parametre": "Efektif Yıllık Net Getiri", "Değer": netEar },
+                { "Parametre": "Yıllık Basit Net Getiri", "Değer": netSimple },
+                { "Parametre": "Efektif Yıllık Net Getiri (Bileşik)", "Değer": netEar },
                 { "Parametre": "", "Değer": "" }, 
                 { "Parametre": "ZK ETKİSİ", "Değer": "" },
                 { "Parametre": "Brüt ZK Yükü", "Değer": zkBrut },
