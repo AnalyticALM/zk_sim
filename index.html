@@ -300,8 +300,8 @@
                             <thead class="bg-slate-100 text-slate-800">
                                 <tr>
                                     <th class="py-1.5 px-2 rounded-tl-md">Vade Aralığı</th>
-                                    <th class="py-1.5 px-2 text-center">TL (%)</th>
-                                    <th class="py-1.5 px-2 text-center rounded-tr-md">YP (%)</th>
+                                    <th class="py-1.5 px-2 text-center whitespace-nowrap">TL (%)</th>
+                                    <th class="py-1.5 px-2 text-center rounded-tr-md whitespace-nowrap">YP (%)</th>
                                 </tr>
                             </thead>
                             <tbody id="zkTableBody" class="divide-y divide-slate-100">
@@ -325,30 +325,30 @@
                             <thead class="bg-slate-100 text-slate-800">
                                 <tr>
                                     <th class="py-1.5 px-2 rounded-tl-md">Yükümlülük Türü / Vade</th>
-                                    <th class="py-1.5 px-2 text-center">TL (%)</th>
-                                    <th class="py-1.5 px-2 text-center rounded-tr-md">YP (%)</th>
+                                    <th class="py-1.5 px-2 text-center whitespace-nowrap">TL (%)</th>
+                                    <th class="py-1.5 px-2 text-center rounded-tr-md whitespace-nowrap">YP (%)</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
                                 <tr>
-                                    <td class="py-1.5 px-2">Mevduat (<= 180 Gün)</td>
-                                    <td class="py-1.5 px-2 text-center font-semibold">17.5</td>
-                                    <td class="py-1.5 px-2 text-center font-semibold">17.5</td>
+                                    <td class="py-1.5 px-2 align-middle">Mevduat: &le; 180 Gün <span class="text-[9px] text-slate-500 font-normal">(6 aya kadar, 6 ay dahil)</span></td>
+                                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap">17.5</td>
+                                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap">17.5</td>
                                 </tr>
                                 <tr>
-                                    <td class="py-1.5 px-2">Mevduat (181 - 365 Gün)</td>
-                                    <td class="py-1.5 px-2 text-center font-semibold">15</td>
-                                    <td class="py-1.5 px-2 text-center font-semibold">15</td>
+                                    <td class="py-1.5 px-2 align-middle">Mevduat: 181 - 365 Gün <span class="text-[9px] text-slate-500 font-normal">(1 yıla kadar, 1 yıl dahil)</span></td>
+                                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap">15</td>
+                                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap">15</td>
                                 </tr>
                                 <tr>
-                                    <td class="py-1.5 px-2">Mevduat (> 365 Gün)</td>
-                                    <td class="py-1.5 px-2 text-center font-semibold">10</td>
-                                    <td class="py-1.5 px-2 text-center font-semibold">10</td>
+                                    <td class="py-1.5 px-2 align-middle">Mevduat: &gt; 365 Gün <span class="text-[9px] text-slate-500 font-normal">(1 yıldan uzun)</span></td>
+                                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap">10</td>
+                                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap">10</td>
                                 </tr>
                                 <tr>
-                                    <td class="py-1.5 px-2">Repo / Kıymetli Maden</td>
-                                    <td class="py-1.5 px-2 text-center font-semibold">15</td>
-                                    <td class="py-1.5 px-2 text-center font-semibold">15</td>
+                                    <td class="py-1.5 px-2 align-middle">Repo / Kıymetli Maden <span class="text-[9px] text-slate-500 font-normal">(Tüm vadeler)</span></td>
+                                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap">15</td>
+                                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap">15</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -495,7 +495,7 @@
         let currentDepositType = 'tl';
 
         // Nema kuralları açısından mevduat dışı (diğer yükümlülük) kapsamındaki türler
-        // Not: Yurtdışı Banka Mevduatı da bu kapsamda değerlendirilir (<=365g nema yok, >365g uzun vade nema kuralı).
+        // Not: Yurtdışı Banka Mevduatı da bu kapsamdadır (<=365g nema yok, >365g uzun vade nema kuralı).
         const nonDepositLiabilityTypes = ['yurtici_repo', 'yurtdisi_banka_mevduati', 'yurtdisi_repo_kredi', 'diger'];
         const exemptLiabilityTypes = ['yurtici_bankalar', 'kamu_haznedarligi'];
 
@@ -551,9 +551,9 @@
             ],
             'yp': [
                 { value: 'standart_mevduat', text: 'Standart Mevduat (Gerçek / Tüzel)' },
-                { value: 'kiymetli_maden', text: 'Kıymetli Maden Depo Hesapları' },
                 { value: 'yurtici_bankalar', text: 'Yurt İçi Bankalar' },
                 { value: 'kamu_haznedarligi', text: 'Resmi ve Kamu Haznedarlığı' },
+                { value: 'kiymetli_maden', text: 'Kıymetli Maden Depo Hesapları' },
                 { value: 'yurtici_repo', text: 'Yurtiçi Repo' },
                 { value: 'yurtdisi_banka_mevduati', text: 'Yurtdışı Banka Mevduatı' },
                 { value: 'yurtdisi_repo_kredi', text: 'Yurtdışı Repo / Kredi' },
@@ -564,9 +564,9 @@
         // Dropdown'ı sekme türüne göre dolduran fonksiyon
         const populateLiabilityDropdown = (type) => {
             const selectEl = document.getElementById('liabilityType');
-            const currentValue = selectEl.value; // Mevcut seçimi sakla
+            const currentValue = selectEl.value;
             
-            selectEl.innerHTML = ''; // Listeyi temizle
+            selectEl.innerHTML = '';
             
             liabilityOptions[type].forEach(opt => {
                 const option = document.createElement('option');
@@ -575,11 +575,9 @@
                 selectEl.appendChild(option);
             });
 
-            // Eğer önceki seçim yeni listede de varsa (örn: standart_mevduat), onu seçili bırak
             if (liabilityOptions[type].some(opt => opt.value === currentValue)) {
                 selectEl.value = currentValue;
             } else {
-                // Yoksa (örn: TL'ye geçildiğinde kıymetli maden yoksa), ilk seçeneği seç
                 selectEl.selectedIndex = 0;
             }
         };
@@ -599,24 +597,26 @@
             }
             else if (liabilityType === 'yurtici_repo') {
                 if (currency === 'yp') {
-                    if (days <= 364) return 25;
+                    // 1 yıla kadar (365 gün dahil) %25
+                    if (days <= 365) return 25;
                     if (days <= 730) return 10;
                     if (days <= 1095) return 8;
                     if (days <= 1825) return 3;
                     return 0;
-                } else { // TL Yurtiçi Repo
-                    if (days <= 364) return 8;
-                    if (days <= 1094) return 5.5;
+                } else { // TL Yurtiçi Repo (Diğer yükümlülükler ile aynı)
+                    // 1 yıla kadar (365 gün dahil) %8, 3 yıla kadar (1095 gün dahil) %5.5
+                    if (days <= 365) return 8;
+                    if (days <= 1095) return 5.5;
                     return 3;
                 }
             } 
             else if (liabilityType === 'yurtdisi_banka_mevduati') {
                 if (currency === 'tl') {
-                    if (days <= 364) return 14;
+                    if (days <= 365) return 14;
                     if (days <= 1095) return 5.5;
                     return 3;
                 } else { // YP
-                    if (days <= 364) return 21;
+                    if (days <= 365) return 21;
                     if (days <= 730) return 10;
                     if (days <= 1095) return 8;
                     if (days <= 1825) return 3;
@@ -627,11 +627,11 @@
                 if (currency === 'tl') {
                     if (days <= 31) return 20;
                     if (days <= 91) return 16;
-                    if (days <= 364) return 14;
-                    if (days <= 1094) return 5.5;
+                    if (days <= 365) return 14;
+                    if (days <= 1095) return 5.5;
                     return 3;
                 } else { // YP 
-                    if (days <= 364) return 21;
+                    if (days <= 365) return 21;
                     if (days <= 730) return 10;
                     if (days <= 1095) return 8;
                     if (days <= 1825) return 3;
@@ -640,11 +640,11 @@
             } 
             else if (liabilityType === 'diger') {
                 if (currency === 'tl') {
-                    if (days <= 364) return 8;
-                    if (days <= 1094) return 5.5;
+                    if (days <= 365) return 8;
+                    if (days <= 1095) return 5.5;
                     return 3;
                 } else { // YP
-                    if (days <= 364) return 21;
+                    if (days <= 365) return 21;
                     if (days <= 730) return 10;
                     if (days <= 1095) return 8;
                     if (days <= 1825) return 3;
@@ -654,7 +654,7 @@
             return 0; 
         };
 
-        // YENİ: Seçilen Yükümlülük Türüne Göre Dinamik ZK Tablosu Çizici
+        // Seçilen Yükümlülük Türüne Göre Dinamik ZK Tablosu Çizici
         const renderZkTable = () => {
             const type = document.getElementById('liabilityType').value;
             const tbody = document.getElementById('zkTableBody');
@@ -663,78 +663,86 @@
             
             tbody.innerHTML = ''; // Tabloyu temizle
             let tableData = [];
+            let footnoteHtml = '';
 
-            // Tablo Başlığı ve Dipnot Görünürlüğü
+            // Tablo Başlığı ve Dipnot İçeriği
             if (type === 'standart_mevduat') {
                 title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Standart Mevduat ZK Oranları(*)(**)';
-                footnotes.style.display = 'block';
+                footnoteHtml = `
+                    <p><strong class="text-slate-600">(*)</strong> Yurt içi bankalar, resmi ve kamu haznedarlığı kapsamındaki mevduatlar ZK'ya tabi değildir.</p>
+                    <p><strong class="text-slate-600">(**)</strong> Yurt dışı banka mevduatları ile diğer yükümlülükler için vadelerine göre farklı ZK oranları uygulanmaktadır.</p>
+                `;
                 tableData = [
-                    { vade: 'Vadesiz - 31 Gün', tl: 17, yp: 32 },
-                    { vade: '32 - 91 Gün', tl: 17, yp: 28 },
-                    { vade: '92 Gün ve Üzeri', tl: 10, yp: 28 }
+                    { vade: 'Vadesiz - 31 Gün', note: '1 aya kadar, 1 ay dahil', tl: 17, yp: 32 },
+                    { vade: '32 - 91 Gün', note: '3 aya kadar, 3 ay dahil', tl: 17, yp: 28 },
+                    { vade: '92 Gün ve Üzeri', note: '3 aydan uzun', tl: 10, yp: 28 }
                 ];
+            } else if (type === 'kiymetli_maden') {
+                title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Kıymetli Maden ZK Oranları';
+                tableData = [
+                    { vade: 'Vadesiz - 31 Gün', note: '1 aya kadar, 1 ay dahil', tl: '-', yp: 32 },
+                    { vade: '32 Gün ve Üzeri', note: '1 aydan uzun', tl: '-', yp: 28 }
+                ];
+            } else if (type === 'yurtici_bankalar' || type === 'kamu_haznedarligi') {
+                title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Muaf Yükümlülükler';
+                tableData = [
+                    { vade: 'Tüm Vadeler', note: "ZK'dan muaf", tl: 0, yp: 0 }
+                ];
+            } else if (type === 'yurtici_repo') {
+                title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurtiçi Repo ZK Oranları';
+                tableData = [
+                    { vade: 'Vadesiz - 365 Gün', note: '1 yıla kadar, 1 yıl dahil', tl: 8, yp: 25 },
+                    { vade: '366 - 730 Gün', note: '2 yıla kadar, 2 yıl dahil', tl: 5.5, yp: 10 },
+                    { vade: '731 - 1095 Gün', note: '3 yıla kadar, 3 yıl dahil', tl: 5.5, yp: 8 },
+                    { vade: '1096 - 1825 Gün', note: '5 yıla kadar, 5 yıl dahil', tl: 3, yp: 3 },
+                    { vade: '1826 Gün ve Üzeri', note: '5 yıldan uzun', tl: 3, yp: 0 }
+                ];
+            } else if (type === 'yurtdisi_banka_mevduati') {
+                title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurtdışı Banka Mevduatı ZK Oranları';
+                tableData = [
+                    { vade: 'Vadesiz - 365 Gün', note: '1 yıla kadar, 1 yıl dahil', tl: 14, yp: 21 },
+                    { vade: '366 - 730 Gün', note: '2 yıla kadar, 2 yıl dahil', tl: 5.5, yp: 10 },
+                    { vade: '731 - 1095 Gün', note: '3 yıla kadar, 3 yıl dahil', tl: 5.5, yp: 8 },
+                    { vade: '1096 - 1825 Gün', note: '5 yıla kadar, 5 yıl dahil', tl: 3, yp: 3 },
+                    { vade: '1826 Gün ve Üzeri', note: '5 yıldan uzun', tl: 3, yp: 0 }
+                ];
+            } else if (type === 'yurtdisi_repo_kredi') {
+                title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurtdışı Repo/Kredi ZK Oranları';
+                tableData = [
+                    { vade: '0 - 31 Gün', note: '1 aya kadar, 1 ay dahil', tl: 20, yp: 21 },
+                    { vade: '32 - 91 Gün', note: '3 aya kadar, 3 ay dahil', tl: 16, yp: 21 },
+                    { vade: '92 - 365 Gün', note: '1 yıla kadar, 1 yıl dahil', tl: 14, yp: 21 },
+                    { vade: '366 - 730 Gün', note: '2 yıla kadar, 2 yıl dahil', tl: 5.5, yp: 10 },
+                    { vade: '731 - 1095 Gün', note: '3 yıla kadar, 3 yıl dahil', tl: 5.5, yp: 8 },
+                    { vade: '1096 - 1825 Gün', note: '5 yıla kadar, 5 yıl dahil', tl: 3, yp: 3 },
+                    { vade: '1826 Gün ve Üzeri', note: '5 yıldan uzun', tl: 3, yp: 0 }
+                ];
+            } else if (type === 'diger') {
+                title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Diğer Yükümlülükler ZK Oranları';
+                tableData = [
+                    { vade: 'Vadesiz - 365 Gün', note: '1 yıla kadar, 1 yıl dahil', tl: 8, yp: 21 },
+                    { vade: '366 - 730 Gün', note: '2 yıla kadar, 2 yıl dahil', tl: 5.5, yp: 10 },
+                    { vade: '731 - 1095 Gün', note: '3 yıla kadar, 3 yıl dahil', tl: 5.5, yp: 8 },
+                    { vade: '1096 - 1825 Gün', note: '5 yıla kadar, 5 yıl dahil', tl: 3, yp: 3 },
+                    { vade: '1826 Gün ve Üzeri', note: '5 yıldan uzun', tl: 3, yp: 0 }
+                ];
+            }
+
+            if (footnoteHtml) {
+                footnotes.innerHTML = footnoteHtml;
+                footnotes.style.display = 'block';
             } else {
-                footnotes.style.display = 'none'; // Diğer türlerde dipnotu gizle
-                
-                if (type === 'kiymetli_maden') {
-                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Kıymetli Maden ZK Oranları';
-                    tableData = [
-                        { vade: 'Vadesiz - 31 Gün', tl: '-', yp: 32 },
-                        { vade: '32 Gün ve Üzeri', tl: '-', yp: 28 }
-                    ];
-                } else if (type === 'yurtici_bankalar' || type === 'kamu_haznedarligi') {
-                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Muaf Yükümlülükler';
-                    tableData = [
-                        { vade: 'Tüm Vadeler', tl: 0, yp: 0 }
-                    ];
-                } else if (type === 'yurtici_repo') {
-                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurtiçi Repo ZK Oranları';
-                    tableData = [
-                        { vade: '0 - 364 Gün', tl: 8, yp: 25 },
-                        { vade: '365 - 730 Gün', tl: 5.5, yp: 10 },
-                        { vade: '731 - 1094 Gün', tl: 5.5, yp: 8 },
-                        { vade: '1095 - 1825 Gün', tl: 3, yp: 3 },
-                        { vade: '1826 Gün ve Üzeri', tl: 3, yp: 0 }
-                    ];
-                } else if (type === 'yurtdisi_banka_mevduati') {
-                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurtdışı Banka Mevduatı ZK Oranları';
-                    tableData = [
-                        { vade: '0 - 364 Gün', tl: 14, yp: 21 },
-                        { vade: '365 - 730 Gün', tl: 5.5, yp: 10 },
-                        { vade: '731 - 1095 Gün', tl: 5.5, yp: 8 },
-                        { vade: '1096 - 1825 Gün', tl: 3, yp: 3 },
-                        { vade: '1826 Gün ve Üzeri', tl: 3, yp: 0 }
-                    ];
-                } else if (type === 'yurtdisi_repo_kredi') {
-                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Yurtdışı Repo/Kredi ZK Oranları';
-                    tableData = [
-                        { vade: '0 - 31 Gün', tl: 20, yp: 21 },
-                        { vade: '32 - 91 Gün', tl: 16, yp: 21 },
-                        { vade: '92 - 364 Gün', tl: 14, yp: 21 },
-                        { vade: '365 - 730 Gün', tl: 5.5, yp: 10 },
-                        { vade: '731 - 1094 Gün', tl: 5.5, yp: 8 },
-                        { vade: '1095 - 1825 Gün', tl: 3, yp: 3 },
-                        { vade: '1826 Gün ve Üzeri', tl: 3, yp: 0 }
-                    ];
-                } else if (type === 'diger') {
-                    title.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Diğer Yükümlülükler ZK Oranları';
-                    tableData = [
-                        { vade: '0 - 364 Gün', tl: 8, yp: 21 },
-                        { vade: '365 - 730 Gün', tl: 5.5, yp: 10 },
-                        { vade: '731 - 1094 Gün', tl: 5.5, yp: 8 },
-                        { vade: '1095 - 1825 Gün', tl: 3, yp: 3 },
-                        { vade: '1826 Gün ve Üzeri', tl: 3, yp: 0 }
-                    ];
-                }
+                footnotes.style.display = 'none';
             }
 
             // Oluşturulan veriyi HTML tablosuna bas
             tableData.forEach(row => {
                 const tr = document.createElement('tr');
+                const noteHtml = row.note ? ` <span class="text-[9px] text-slate-500 font-normal">(${row.note})</span>` : '';
                 tr.innerHTML = `
-                    <td class="py-1.5 px-2">${row.vade}</td>
-                    <td class="py-1.5 px-2 text-center font-semibold ${row.tl === 0 ? 'text-emerald-600' : (row.tl === '-' ? 'text-gray-400' : 'text-slate-700')}">${row.tl !== '-' ? row.tl : '-'}</td>
-                    <td class="py-1.5 px-2 text-center font-semibold ${row.yp === 0 ? 'text-emerald-600' : (row.yp === '-' ? 'text-gray-400' : (type==='standart_mevduat' && row.yp===32 ? 'text-red-600' : 'text-slate-700'))}">${row.yp !== '-' ? row.yp : '-'}</td>
+                    <td class="py-1.5 px-2 align-middle">${row.vade}${noteHtml}</td>
+                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap ${row.tl === 0 ? 'text-emerald-600' : (row.tl === '-' ? 'text-gray-400' : 'text-slate-700')}">${row.tl !== '-' ? row.tl : '-'}</td>
+                    <td class="py-1.5 px-2 text-center font-semibold align-middle whitespace-nowrap ${row.yp === 0 ? 'text-emerald-600' : (row.yp === '-' ? 'text-gray-400' : (type==='standart_mevduat' && row.yp===32 ? 'text-red-600' : 'text-slate-700'))}">${row.yp !== '-' ? row.yp : '-'}</td>
                 `;
                 tbody.appendChild(tr);
             });
