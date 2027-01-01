@@ -293,9 +293,14 @@
 
                     <!-- ZK BİLGİ TABLOSU VE DİPNOTLAR -->
                     <div class="mt-6 p-3 bg-slate-50 border border-slate-200 rounded-md shadow-sm">
-                        <h4 id="zkTableTitle" class="text-xs font-bold text-slate-700 mb-2 border-b border-slate-200 pb-1.5 flex items-center">
-                            <i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Standart Mevduat ZK Oranları(*)(**)
-                        </h4>
+                        <div class="flex items-center justify-between gap-2 mb-2 border-b border-slate-200 pb-1.5">
+                            <h4 id="zkTableTitle" class="text-xs font-bold text-slate-700 flex items-center">
+                                <i class="fa-solid fa-circle-info text-blue-500 mr-1.5"></i> Standart Mevduat ZK Oranları(*)(**)
+                            </h4>
+                            <button type="button" onclick="openZkMatrixModal()" class="shrink-0 text-[10px] font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-1 rounded transition-colors flex items-center gap-1" title="Tüm yükümlülük türlerinin TL ve YP ZK oranlarını karşılaştır">
+                                <i class="fa-solid fa-table-cells"></i> Tüm Matris
+                            </button>
+                        </div>
                         <table class="w-full text-[10px] text-left text-slate-600 mb-2">
                             <thead class="bg-slate-100 text-slate-800">
                                 <tr>
@@ -359,11 +364,14 @@
 
             <!-- ANALİZ SONUÇLARI PANELİ -->
             <div class="lg:col-span-8 bg-card rounded-xl shadow-md border border-gray-100 p-6 flex flex-col justify-start">
-                <div class="flex justify-between items-center mb-6">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
                     <h3 class="text-lg font-semibold text-gray-800">Maliyet Analizi</h3>
-                    <div class="flex items-center gap-3">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                         <span id="active-currency-badge" class="px-2 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded">TL Analizi</span>
-                        <button id="exportDepositBtn" class="text-sm text-emerald-600 hover:text-emerald-800 transition-colors flex items-center font-medium bg-emerald-50 px-3 py-1.5 rounded-md border border-emerald-100 hover:bg-emerald-100">
+                        <button type="button" id="openZkMatrixBtn" onclick="openZkMatrixModal()" class="text-xs sm:text-sm text-blue-700 hover:text-blue-900 transition-colors flex items-center font-medium bg-blue-50 px-3 py-1.5 rounded-md border border-blue-200 hover:bg-blue-100">
+                            <i class="fa-solid fa-table-cells mr-2"></i> ZK Oran Matrisi
+                        </button>
+                        <button id="exportDepositBtn" class="text-xs sm:text-sm text-emerald-600 hover:text-emerald-800 transition-colors flex items-center font-medium bg-emerald-50 px-3 py-1.5 rounded-md border border-emerald-100 hover:bg-emerald-100">
                             <i class="fa-solid fa-file-excel mr-2"></i> Raporu İndir
                         </button>
                     </div>
@@ -488,6 +496,96 @@
             </div>
         </div>
         
+    </div>
+
+    <!-- KARŞILAŞTIRMALI ZK ORAN MATRİSİ POP-UP (MODAL) -->
+    <div id="zkMatrixModal" role="dialog" aria-modal="true" aria-labelledby="zkMatrixModalTitle" onclick="if (event.target === this) closeZkMatrixModal();" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-2 sm:p-4 md:p-6">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
+            
+            <!-- Modal Başlık -->
+            <div class="bg-primary text-white px-4 sm:px-6 py-4 flex items-start sm:items-center justify-between gap-3">
+                <div>
+                    <h3 id="zkMatrixModalTitle" class="text-base sm:text-lg font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-table-cells"></i> Karşılaştırmalı Zorunlu Karşılık (ZK) Oran Matrisi
+                    </h3>
+                    <p class="text-xs text-blue-100 mt-0.5">Tüm yükümlülük türlerinin vade kırılımlarına göre güncel TL ve YP oranları (%)</p>
+                </div>
+                <button type="button" onclick="closeZkMatrixModal()" aria-label="Pencereyi kapat" class="p-2 rounded-lg text-blue-100 hover:text-white hover:bg-blue-700/60 transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Filtre ve Gösterge Çubuğu -->
+            <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <!-- Döviz Görünüm Sekmeleri -->
+                <div class="inline-flex bg-slate-200/80 p-1 rounded-lg self-start">
+                    <button type="button" id="matrixFilterBoth" onclick="setZkMatrixMode('both')" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-white text-slate-800 shadow-sm">
+                        TL &amp; YP Birlikte
+                    </button>
+                    <button type="button" id="matrixFilterTL" onclick="setZkMatrixMode('tl')" class="px-3 py-1.5 text-xs font-medium rounded-md transition-all text-slate-600 hover:text-slate-800">
+                        Sadece TL
+                    </button>
+                    <button type="button" id="matrixFilterYP" onclick="setZkMatrixMode('yp')" class="px-3 py-1.5 text-xs font-medium rounded-md transition-all text-slate-600 hover:text-slate-800">
+                        Sadece YP
+                    </button>
+                </div>
+
+                <!-- Renk Göstergeleri -->
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] sm:text-[11px] text-slate-600">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-amber-100 border border-amber-500 inline-block"></span>
+                        Aktif Seçim
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-emerald-50 border border-emerald-300 inline-block"></span>
+                        Muaf (%0)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-red-50 border border-red-300 inline-block"></span>
+                        Yüksek (&ge;%20)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                        Kapsam Dışı (—)
+                    </span>
+                </div>
+            </div>
+
+            <!-- Kaydırılabilir Matris İçeriği -->
+            <div class="flex-1 overflow-auto p-4 sm:p-6 space-y-4">
+                <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm">
+                    <table class="w-full text-[11px] text-left text-slate-700 border-collapse min-w-[760px]">
+                        <thead id="zkMatrixHead" class="bg-slate-100 text-slate-800 sticky top-0 z-20">
+                            <!-- JS tarafından doldurulacak -->
+                        </thead>
+                        <tbody id="zkMatrixBody" class="bg-white">
+                            <!-- JS tarafından doldurulacak -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Dinamik Bilgi ve Nema Notları -->
+                <div id="zkMatrixNotes" class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-600 leading-relaxed space-y-1.5">
+                    <!-- JS tarafından doldurulacak -->
+                </div>
+            </div>
+
+            <!-- Modal Alt Çubuk -->
+            <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <p id="zkMatrixFooterHint" class="text-[11px] text-slate-500">
+                    Aktif simülasyonunuzdaki yükümlülük türü, döviz cinsi ve vade dilimi tabloda vurgulanmaktadır.
+                </p>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="exportZkMatrixToExcel()" class="text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2 rounded-lg transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-file-excel"></i> Matrisi Excel'e İndir
+                    </button>
+                    <button type="button" onclick="closeZkMatrixModal()" class="text-xs sm:text-sm font-semibold text-white bg-primary hover:bg-blue-900 px-4 py-2 rounded-lg transition-colors">
+                        Kapat
+                    </button>
+                </div>
+            </div>
+
+        </div>
     </div>
 
     <script>
@@ -1257,6 +1355,276 @@
 
             XLSX.utils.book_append_sheet(workbook, worksheetDeposit, "Yükümlülük Analizi");
             XLSX.writeFile(workbook, "Maliyet_Analizi_Raporu.xlsx");
+        });
+
+        // ============================================================
+        // KARŞILAŞTIRMALI ZK ORAN MATRİSİ (POP-UP / MODAL)
+        // ============================================================
+        let currentMatrixMode = 'both'; // 'both' | 'tl' | 'yp'
+
+        // Matriste gösterilecek tüm yükümlülük türleri ve kategori etiketleri
+        const matrixLiabilityCatalog = [
+            { value: 'standart_mevduat', label: 'Standart Mevduat', sub: 'Gerçek / Tüzel', onlyYp: false, badge: 'Mevduat', badgeClass: 'bg-sky-50 text-sky-700 border-sky-200' },
+            { value: 'yurtici_bankalar', label: 'Yurt İçi Bankalar', sub: "ZK'dan muaf", onlyYp: false, badge: 'Muaf', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+            { value: 'kamu_haznedarligi', label: 'Resmi ve Kamu Haznedarlığı', sub: "ZK'dan muaf", onlyYp: false, badge: 'Muaf', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+            { value: 'kiymetli_maden', label: 'Kıymetli Maden Depo Hesapları', sub: 'Yalnızca YP', onlyYp: true, badge: 'Sadece YP', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' },
+            { value: 'yurtici_repo', label: 'Yurtiçi Repo', sub: 'Mevduat dışı', onlyYp: false, badge: 'Mevduat Dışı', badgeClass: 'bg-slate-100 text-slate-600 border-slate-200' },
+            { value: 'yurtdisi_banka_mevduati', label: 'Yurtdışı Banka Mevduatı', sub: 'Diğer yükümlülük', onlyYp: false, badge: 'Mevduat Dışı', badgeClass: 'bg-slate-100 text-slate-600 border-slate-200' },
+            { value: 'yurtdisi_repo_kredi', label: 'Yurtdışı Repo / Kredi', sub: 'Mevduat dışı', onlyYp: false, badge: 'Mevduat Dışı', badgeClass: 'bg-slate-100 text-slate-600 border-slate-200' },
+            { value: 'diger', label: 'Diğer Yükümlülükler', sub: 'Mevduat dışı', onlyYp: false, badge: 'Mevduat Dışı', badgeClass: 'bg-slate-100 text-slate-600 border-slate-200' }
+        ];
+
+        // getZkRate fonksiyonundaki tüm vade kırılımlarını kapsayan ortak sütunlar
+        const matrixMaturityBuckets = [
+            { label: 'Vadesiz - 31 Gün', note: '1 ay dahil', min: 0, max: 31, sampleDay: 31 },
+            { label: '32 - 91 Gün', note: '3 ay dahil', min: 32, max: 91, sampleDay: 91 },
+            { label: '92 - 365 Gün', note: '1 yıl dahil', min: 92, max: 365, sampleDay: 365 },
+            { label: '366 - 730 Gün', note: '2 yıl dahil', min: 366, max: 730, sampleDay: 730 },
+            { label: '731 - 1095 Gün', note: '3 yıl dahil', min: 731, max: 1095, sampleDay: 1095 },
+            { label: '1096 - 1825 Gün', note: '5 yıl dahil', min: 1096, max: 1825, sampleDay: 1825 },
+            { label: '1826+ Gün', note: '5 yıldan uzun', min: 1826, max: Infinity, sampleDay: 1826 }
+        ];
+
+        // Oran hücresini değere ve aktif senaryo durumuna göre biçimlendirir
+        const buildMatrixRateCell = (rate, isActiveCell, isRowHighlighted, isColHighlighted) => {
+            let classes = 'py-2.5 px-2 text-center align-middle whitespace-nowrap border-l border-slate-100 transition-colors ';
+            if (isActiveCell) {
+                classes += 'bg-amber-100 text-amber-900 font-black ring-2 ring-inset ring-amber-500';
+            } else if (rate === 0) {
+                classes += (isRowHighlighted || isColHighlighted)
+                    ? 'bg-emerald-50 text-emerald-700 font-bold'
+                    : 'bg-emerald-50/60 text-emerald-700 font-semibold';
+            } else if (rate >= 20) {
+                classes += (isRowHighlighted || isColHighlighted)
+                    ? 'bg-red-50 text-red-700 font-bold'
+                    : 'bg-red-50/50 text-red-700 font-bold';
+            } else if (isRowHighlighted || isColHighlighted) {
+                classes += 'bg-amber-50/40 text-slate-800 font-semibold';
+            } else {
+                classes += 'text-slate-700 font-semibold';
+            }
+            const displayValue = `%${rate}`;
+            return `<td class="${classes}">${displayValue}</td>`;
+        };
+
+        // Karşılaştırmalı ZK matrisi başlık ve satırlarını mevcut getZkRate kurallarından üretir
+        const renderZkMatrixTable = () => {
+            const thead = document.getElementById('zkMatrixHead');
+            const tbody = document.getElementById('zkMatrixBody');
+            if (!thead || !tbody) return;
+
+            const activeType = document.getElementById('liabilityType').value;
+            const activeDays = parseInt(document.getElementById('depDays').value, 10) || 0;
+            const activeCurrency = currentDepositType;
+            const activeBucketIdx = matrixMaturityBuckets.findIndex(b => activeDays >= b.min && activeDays <= b.max);
+
+            // Tablo başlığı
+            let headHtml = '<tr>';
+            headHtml += '<th class="py-3 px-3 text-left font-bold border-b border-slate-200 sticky left-0 z-30 bg-slate-100 min-w-[200px]">Yükümlülük Türü</th>';
+            if (currentMatrixMode === 'both') {
+                headHtml += '<th class="py-3 px-2 text-center font-bold border-b border-l border-slate-200 whitespace-nowrap">Döviz</th>';
+            }
+            matrixMaturityBuckets.forEach((bucket, idx) => {
+                const isActiveCol = idx === activeBucketIdx;
+                const colClass = isActiveCol
+                    ? 'bg-amber-100/90 text-amber-900 border-b-2 border-amber-500'
+                    : 'border-b border-slate-200';
+                headHtml += `
+                    <th class="py-2.5 px-2 text-center font-bold border-l border-slate-200 whitespace-nowrap ${colClass}">
+                        <div>${bucket.label}</div>
+                        <div class="text-[9px] font-normal ${isActiveCol ? 'text-amber-800' : 'text-slate-500'}">(${bucket.note})</div>
+                    </th>
+                `;
+            });
+            headHtml += '</tr>';
+            thead.innerHTML = headHtml;
+
+            // Tablo gövdesi
+            let bodyHtml = '';
+            matrixLiabilityCatalog.forEach(item => {
+                const isSelectedType = item.value === activeType;
+                const activeBadge = isSelectedType
+                    ? '<span class="ml-1 inline-block text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">Seçili</span>'
+                    : '';
+                const nameCellBg = isSelectedType ? 'bg-amber-50/70' : 'bg-white';
+
+                if (currentMatrixMode === 'both') {
+                    // TL Satırı
+                    bodyHtml += '<tr class="border-t-2 border-slate-200">';
+                    bodyHtml += `
+                        <td rowspan="2" class="py-2.5 px-3 align-middle sticky left-0 z-10 ${nameCellBg} border-r border-slate-200">
+                            <div class="font-bold text-slate-800 flex flex-wrap items-center gap-1">${item.label}${activeBadge}</div>
+                            <div class="mt-1 flex items-center gap-1.5">
+                                <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded border ${item.badgeClass}">${item.badge}</span>
+                                <span class="text-[9px] text-slate-500">${item.sub}</span>
+                            </div>
+                        </td>
+                        <td class="py-2 px-2 text-center align-middle border-b border-slate-100 ${isSelectedType && activeCurrency === 'tl' ? 'bg-emerald-100/70' : 'bg-slate-50/60'}">
+                            <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">TL</span>
+                        </td>
+                    `;
+
+                    if (item.onlyYp) {
+                        bodyHtml += `<td colspan="${matrixMaturityBuckets.length}" class="py-2 px-3 text-center italic text-[10px] text-slate-400 bg-slate-50/80 border-b border-l border-slate-100">TL için kapsam dışı — yalnızca YP yükümlülüklerde uygulanır</td>`;
+                    } else {
+                        matrixMaturityBuckets.forEach((bucket, idx) => {
+                            const rate = getZkRate(bucket.sampleDay, 'tl', item.value);
+                            const isRowActive = isSelectedType && activeCurrency === 'tl';
+                            const isColActive = idx === activeBucketIdx;
+                            bodyHtml += buildMatrixRateCell(rate, isRowActive && isColActive, isRowActive, isColActive)
+                                .replace('class="', 'class="border-b border-slate-100 ');
+                        });
+                    }
+                    bodyHtml += '</tr>';
+
+                    // YP Satırı
+                    bodyHtml += '<tr>';
+                    bodyHtml += `
+                        <td class="py-2 px-2 text-center align-middle ${isSelectedType && activeCurrency === 'yp' ? 'bg-blue-100/70' : 'bg-slate-50/60'}">
+                            <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">YP</span>
+                        </td>
+                    `;
+                    matrixMaturityBuckets.forEach((bucket, idx) => {
+                        const rate = getZkRate(bucket.sampleDay, 'yp', item.value);
+                        const isRowActive = isSelectedType && activeCurrency === 'yp';
+                        const isColActive = idx === activeBucketIdx;
+                        bodyHtml += buildMatrixRateCell(rate, isRowActive && isColActive, isRowActive, isColActive);
+                    });
+                    bodyHtml += '</tr>';
+                } else {
+                    // Tek döviz modu ('tl' veya 'yp')
+                    const modeCur = currentMatrixMode;
+                    const isRowActive = isSelectedType && activeCurrency === modeCur;
+                    bodyHtml += `<tr class="border-t border-slate-200 ${isRowActive ? 'bg-amber-50/40' : ''}">`;
+                    bodyHtml += `
+                        <td class="py-2.5 px-3 align-middle sticky left-0 z-10 ${nameCellBg} border-r border-slate-200">
+                            <div class="font-bold text-slate-800 flex flex-wrap items-center gap-1">${item.label}${activeBadge}</div>
+                            <div class="mt-1 flex items-center gap-1.5">
+                                <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded border ${item.badgeClass}">${item.badge}</span>
+                                <span class="text-[9px] text-slate-500">${item.sub}</span>
+                            </div>
+                        </td>
+                    `;
+
+                    if (modeCur === 'tl' && item.onlyYp) {
+                        bodyHtml += `<td colspan="${matrixMaturityBuckets.length}" class="py-2.5 px-3 text-center italic text-[10px] text-slate-400 bg-slate-50/80 border-l border-slate-100">TL için kapsam dışı — yalnızca YP yükümlülüklerde uygulanır</td>`;
+                    } else {
+                        matrixMaturityBuckets.forEach((bucket, idx) => {
+                            const rate = getZkRate(bucket.sampleDay, modeCur, item.value);
+                            const isColActive = idx === activeBucketIdx;
+                            bodyHtml += buildMatrixRateCell(rate, isRowActive && isColActive, isRowActive, isColActive);
+                        });
+                    }
+                    bodyHtml += '</tr>';
+                }
+            });
+
+            tbody.innerHTML = bodyHtml;
+        };
+
+        // Matris altındaki dinamik nema ve kapsam notlarını günceller
+        const renderZkMatrixNotes = () => {
+            const notesEl = document.getElementById('zkMatrixNotes');
+            if (!notesEl) return;
+
+            const stdCoeff = parseFloat(document.getElementById('depTlNemaCoeffStd')?.value);
+            const longCoeff = parseFloat(document.getElementById('depTlNemaCoeffLong')?.value);
+            const spreadBps = parseFloat(document.getElementById('depSofrSpread')?.value);
+            const safeStd = isNaN(stdCoeff) ? 90 : stdCoeff;
+            const safeLong = isNaN(longCoeff) ? 50 : longCoeff;
+            const safeSpread = isNaN(spreadBps) ? 100 : spreadBps;
+            const spreadText = formatSpreadFormula(safeSpread);
+
+            notesEl.innerHTML = `
+                <p><strong class="text-slate-700"><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i> Nema Özeti (Aktif Parametrelerle):</strong> TL Standart Mevduat için <strong>AOFM × %${safeStd}</strong>; mevduat dışı yükümlülüklerde (Yurtiçi Repo, Yurtdışı Banka Mevduatı, Yurtdışı Repo/Kredi, Diğer) <strong>&le;365 gün</strong> için hem TL hem YP'de <strong>%0</strong>, <strong>&gt;365 gün</strong> için TL'de <strong>AOFM × %${safeLong}</strong> ve YP'de <strong>${spreadText}</strong> (min. %0) uygulanır.</p>
+                <p><strong class="text-slate-700">Muafiyet ve Kapsam:</strong> Yurt İçi Bankalar ile Resmi ve Kamu Haznedarlığı tüm vadelerde hem TL hem YP'de <strong>%0</strong> oranına tabidir. Kıymetli Maden Depo Hesapları yalnızca YP sekmesinde tanımlıdır.</p>
+                <p><strong class="text-slate-700">Vade Eşleştirme:</strong> Oranlar doğrudan simülatörün hesaplama motorundan (<code>getZkRate</code>) dinamik olarak üretilmektedir (1 ay = 31 gün, 3 ay = 91 gün, 1 yıl = 365 gün, 2 yıl = 730 gün, 3 yıl = 1095 gün, 5 yıl = 1825 gün).</p>
+            `;
+        };
+
+        // Filtre butonları arasında geçiş yapar
+        const setZkMatrixMode = (mode) => {
+            currentMatrixMode = mode;
+            const activeCls = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-white text-slate-800 shadow-sm';
+            const inactiveCls = 'px-3 py-1.5 text-xs font-medium rounded-md transition-all text-slate-600 hover:text-slate-800';
+
+            document.getElementById('matrixFilterBoth').className = mode === 'both' ? activeCls : inactiveCls;
+            document.getElementById('matrixFilterTL').className = mode === 'tl' ? activeCls : inactiveCls;
+            document.getElementById('matrixFilterYP').className = mode === 'yp' ? activeCls : inactiveCls;
+
+            renderZkMatrixTable();
+        };
+
+        // Modalı açar ve verileri tazeler
+        const openZkMatrixModal = () => {
+            const modal = document.getElementById('zkMatrixModal');
+            if (!modal) return;
+            renderZkMatrixTable();
+            renderZkMatrixNotes();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        };
+
+        // Modalı kapatır
+        const closeZkMatrixModal = () => {
+            const modal = document.getElementById('zkMatrixModal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        };
+
+        // Karşılaştırmalı ZK matrisini Excel dosyası olarak indirir
+        const exportZkMatrixToExcel = () => {
+            const footerHint = document.getElementById('zkMatrixFooterHint');
+            try {
+                const rows = [];
+                matrixLiabilityCatalog.forEach(item => {
+                    const currencies = item.onlyYp ? ['yp'] : ['tl', 'yp'];
+                    currencies.forEach(cur => {
+                        const row = {
+                            "Yükümlülük Türü": item.label,
+                            "Grup": item.badge,
+                            "Döviz": cur.toUpperCase()
+                        };
+                        matrixMaturityBuckets.forEach(bucket => {
+                            row[`${bucket.label} (%)`] = getZkRate(bucket.sampleDay, cur, item.value);
+                        });
+                        rows.push(row);
+                    });
+                });
+
+                const workbook = XLSX.utils.book_new();
+                const worksheet = XLSX.utils.json_to_sheet(rows);
+                worksheet['!cols'] = [
+                    { wch: 30 }, { wch: 14 }, { wch: 8 },
+                    ...matrixMaturityBuckets.map(() => ({ wch: 18 }))
+                ];
+                XLSX.utils.book_append_sheet(workbook, worksheet, "ZK_Oran_Matrisi");
+                XLSX.writeFile(workbook, "ZK_Oran_Matrisi.xlsx");
+                if (footerHint) {
+                    footerHint.textContent = "ZK_Oran_Matrisi.xlsx başarıyla indirildi.";
+                    footerHint.className = "text-[11px] font-medium text-emerald-700";
+                    setTimeout(() => {
+                        footerHint.textContent = "Aktif simülasyonunuzdaki yükümlülük türü, döviz cinsi ve vade dilimi tabloda vurgulanmaktadır.";
+                        footerHint.className = "text-[11px] text-slate-500";
+                    }, 3500);
+                }
+            } catch (error) {
+                console.error("ZK matrisi Excel dışa aktarım hatası:", error);
+                if (footerHint) {
+                    footerHint.textContent = "Excel dosyası oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.";
+                    footerHint.className = "text-[11px] font-medium text-red-600";
+                }
+            }
+        };
+
+        // Escape tuşuyla modalı kapatma
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeZkMatrixModal();
+            }
         });
 
         window.addEventListener('DOMContentLoaded', () => {
